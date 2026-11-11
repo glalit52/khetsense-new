@@ -1,3 +1,4 @@
+import "./src/env.js";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
@@ -37,19 +38,7 @@ import {
   redirectIfLoggedIn,
 } from "./src/middleware/auth.js";
 
-// Minimal .env loader (no dependency).
 const here = path.dirname(fileURLToPath(import.meta.url));
-try {
-  for (const line of fs
-    .readFileSync(path.join(here, ".env"), "utf8")
-    .split("\n")) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]])
-      process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-  }
-} catch {
-  /* no .env */
-}
 
 // Ensure data directory exists for persistent storage
 const dataDir = process.env.DATA_DIR
