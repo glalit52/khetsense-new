@@ -22,3 +22,4 @@ try {
 } catch {
   // .env file is optional when variables are injected via container environment
 }
+
