@@ -449,7 +449,7 @@ function openFarm() {
     marker.setLatLng([profile.lat, profile.lon]);
     if (profile.boundary && Array.isArray(profile.boundary) && profile.boundary.length >= 3) {
       if (window._homePoly) map.removeLayer(window._homePoly);
-      window._homePoly = L.polygon(profile.boundary, { color: '#16a34a', weight: 2.5, fillColor: '#22c55e', fillOpacity: 0.3 }).addTo(map);
+      window._homePoly = L.polygon(profile.boundary, { color: '#237535', weight: 2.5, fillColor: '#3eb049', fillOpacity: 0.3 }).addTo(map);
       map.fitBounds(window._homePoly.getBounds(), { padding: [25, 25] });
     } else {
       map.setView([profile.lat, profile.lon], profile.sample ? 6 : 12);
@@ -662,8 +662,8 @@ async function initAuthAndFarm() {
           <strong>📍 Welcome, ${esc(user.name)}!</strong> Please set your farm location and crop or draw your field boundary to get personalized AI predictions.
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="btn small" style="background:#16a34a;color:#fff;border:none;" onclick="openFarm()">📍 Set Location</button>
-          <a href="/analysis" class="btn small" style="background:#22c55e;color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:6px 14px;border-radius:6px;font-weight:600;">🗺️ Draw Field Polygon</a>
+          <button class="btn small" style="background:var(--brand-green);color:#fff;border:none;" onclick="openFarm()">📍 Set Location</button>
+          <a href="/analysis" class="btn small" style="background:var(--sensegrass-forest);color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:6px 14px;border-radius:6px;font-weight:600;">🗺️ Draw Field Polygon</a>
         </div>
       </div>
     `;

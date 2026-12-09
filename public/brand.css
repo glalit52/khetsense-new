@@ -1,0 +1,14 @@
+:root {
+  --sensegrass-forest: #10291b;
+  --sensegrass-green: #3eb049;
+  --sensegrass-gold: #fcc30b;
+  --brand-green: #237535;
+  --brand-surface-dark: #101a13;
+  --brand-text-light: #f4fbef;
+  --brand-text-green: #b8ecb1;
+}
+
+.brand-mark {
+  display: block;
+  flex: none;
+}

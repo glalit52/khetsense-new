@@ -88,6 +88,44 @@ app.use((_req, res, next) => {
 
 app.use(express.json({ limit: "12mb" }));
 app.use(cookieParser());
+// Build public metadata from the configured origin, which also keeps preview
+// deployments from advertising their own URLs as canonical.
+const siteOrigin = (() => {
+  if (!process.env.SITE_URL) return "";
+  try {
+    const url = new URL(process.env.SITE_URL);
+    if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
+      return url.origin;
+    }
+  } catch {
+    // Local environments can run without a public origin.
+  }
+  console.warn("[seo] SITE_URL must be the public HTTP(S) origin of KhetiSense");
+  return "";
+})();
+const loginUrl = siteOrigin ? `${siteOrigin}/login` : "";
+const loginPage = fs.readFileSync(path.join(here, "public", "login.html"), "utf8")
+  .replaceAll("{{siteOrigin}}", siteOrigin)
+  .replace("<!-- public-page-url -->", loginUrl
+    ? `<link rel="canonical" href="${loginUrl}">\n  <meta property="og:url" content="${loginUrl}">`
+    : "");
+
+const sendLoginPage = (_req, res) => res.type("html").send(loginPage);
+app.get(["/login", "/signup"], redirectIfLoggedIn, sendLoginPage);
+app.get("/login.html", sendLoginPage);
+
+app.get("/robots.txt", (_req, res) => {
+  res.type("text").send(
+    `User-agent: *\nDisallow: /api/\n${siteOrigin ? `Sitemap: ${siteOrigin}/sitemap.xml\n` : ""}`,
+  );
+});
+app.get("/sitemap.xml", (_req, res) => {
+  if (!loginUrl) return res.sendStatus(404);
+  res.type("xml").send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${loginUrl}</loc></url></urlset>\n`,
+  );
+});
+
 app.use(express.static(path.join(here, "public"), { index: false }));
 
 const wrap = (fn) => async (req, res) => {
@@ -268,14 +306,6 @@ app.delete(
 app.get(
   "/api/subscriptions/:id/feed",
   wrap((req) => feed(req.params.id, req.query.since) ?? []),
-);
-
-// --- Public Auth Web Pages ---
-app.get("/login", redirectIfLoggedIn, (_req, res) =>
-  res.sendFile(path.join(here, "public", "login.html")),
-);
-app.get("/signup", redirectIfLoggedIn, (_req, res) =>
-  res.sendFile(path.join(here, "public", "login.html")),
 );
 
 // --- Protected App Pages (Mandatory Login) ---
