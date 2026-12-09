@@ -363,7 +363,7 @@ function showClosingGuide() {
   const pFirst = polygonPoints[0];
   const isCrossing = !canClosePolygonWithoutIntersection(polygonPoints);
   closingGuideLayer = L.polyline([pLast, pFirst], {
-    color: isCrossing ? '#ef4444' : '#86efac',
+    color: isCrossing ? '#ef4444' : '#b8ecb1',
     weight: 2.5,
     dashArray: '5, 6',
   }).addTo(fieldMap);
@@ -562,9 +562,9 @@ function redrawPolygon() {
   // Layer rendering based on open vs closed state
   if (isPolygonClosed && polygonPoints.length >= 3) {
     polygonLayer = L.polygon(polygonPoints, {
-      color: '#22c55e',
+      color: '#3eb049',
       weight: 2.5,
-      fillColor: '#16a34a',
+      fillColor: '#237535',
       fillOpacity: 0.35,
     }).addTo(fieldMap);
 
@@ -582,10 +582,10 @@ function redrawPolygon() {
     if (polygonPoints.length === 1) {
       updateHUD(0, 'Start corner set · Click on map to add 2nd corner');
     } else if (polygonPoints.length === 2) {
-      polylineLayer = L.polyline(polygonPoints, { color: '#22c55e', weight: 3, dashArray: '6, 6' }).addTo(fieldMap);
+      polylineLayer = L.polyline(polygonPoints, { color: '#3eb049', weight: 3, dashArray: '6, 6' }).addTo(fieldMap);
       updateHUD(0, '2 corners set · Click map to add 3rd corner');
     } else if (polygonPoints.length >= 3) {
-      polylineLayer = L.polyline(polygonPoints, { color: '#22c55e', weight: 3 }).addTo(fieldMap);
+      polylineLayer = L.polyline(polygonPoints, { color: '#3eb049', weight: 3 }).addTo(fieldMap);
       updateHUD(0, `${polygonPoints.length} corners · Click start corner (🟡) to close, or add more corners`);
     } else {
       updateHUD(0, 'Click on map to place boundary corners');

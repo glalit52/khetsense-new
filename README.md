@@ -1,7 +1,6 @@
 # KhetiSense — AI farm advisor for Indian farmers
 
-An improved take on the voice + crop-scan + weather advisory model: more live data sources, a
-rule-based alert engine that runs without AI, and a Claude agent that reasons over all of it.
+KhetiSense is an AI farm advisor from [SenseGrass](https://sensegrass.com/) with voice advice, crop scans, live farm data, and rule-based alerts.
 
 ## Run
 
@@ -15,6 +14,8 @@ Without `ANTHROPIC_API_KEY` the dashboard, alerts, predictions, mandi prices and
 work; the assistant, crop scan and AI brief turn on once the key is set.
 
 For end-to-end production deployment on Render, Fly.io, Railway, Docker, or Ubuntu VPS (PM2/Nginx/SSL), see [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+Set `SITE_URL` to the public HTTPS origin of KhetiSense to enable absolute social image URLs, a canonical sign-in URL, and the sitemap. The authenticated app pages are marked `noindex`.
 
 ## Live data integrations
 

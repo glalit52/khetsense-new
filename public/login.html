@@ -1,11 +1,29 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>KhetiSense — Login</title>
-  <meta name="description" content="Login to KhetiSense AI Farm Advisor">
-  <meta name="theme-color" content="#14532d">
+  <title>KhetiSense by SenseGrass | AI Farm Advisor for India</title>
+  <meta name="description" content="KhetiSense by SenseGrass helps Indian farmers with local weather, pest and disease alerts, mandi prices, and AI crop advice in their language.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KhetiSense by SenseGrass">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="KhetiSense by SenseGrass | AI Farm Advisor for India">
+  <meta property="og:description" content="KhetiSense by SenseGrass helps Indian farmers with local weather, pest and disease alerts, mandi prices, and AI crop advice in their language.">
+  <meta property="og:image" content="{{siteOrigin}}/khetisense-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KhetiSense by SenseGrass alongside an aerial view of green farm fields">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{siteOrigin}}/khetisense-og.jpg">
+  <meta name="twitter:image:alt" content="KhetiSense by SenseGrass alongside an aerial view of green farm fields">
+  <!-- public-page-url -->
+  <meta name="theme-color" content="#10291b">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/khetisense-mark.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/brand.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="auth.css">
@@ -14,19 +32,17 @@
   <div class="auth-bg">
     <div class="auth-glow"></div>
     <div class="auth-container">
-      <div class="auth-top-bar" style="display:flex;justify-content:center;margin-bottom:12px;">
-        <span style="font-size:0.8rem;font-weight:700;color:#86efac;background:rgba(34,197,94,0.15);padding:4px 12px;border-radius:100px;border:1px solid rgba(34,197,94,0.3);">🌱 Secure Farmer Portal</span>
-      </div>
-
       <div class="auth-brand">
         <a href="/" class="auth-logo" title="KhetiSense Home">
-          <svg viewBox="0 0 32 32" width="36" height="36"><path d="M16 29V14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 15c0-6 4-10 11-10 0 7-4 11-11 10Z" fill="currentColor"/><path d="M16 20c0-5-3.5-8-9.5-8 0 6 3.5 9 9.5 8Z" fill="currentColor" opacity=".7"/></svg>
+          <img class="brand-mark" src="/khetisense-mark.svg" width="56" height="56" alt="KhetiSense Home">
         </a>
         <div>
           <h1 class="auth-title">KhetiSense</h1>
-          <p class="auth-sub">AI Farm Advisor</p>
+          <p class="auth-sub">by <a href="https://sensegrass.com/">SenseGrass</a></p>
         </div>
       </div>
+
+      <p class="auth-intro">AI crop advice, local weather alerts, and mandi prices for Indian farmers.</p>
 
       <div class="auth-card">
         <div id="authNotice" class="auth-notice hidden"></div>
