@@ -1,24 +1,35 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-const JWT_SECRET = process.env.JWT_SECRET || "khetisense-secret-change-in-prod-2024";
 const JWT_EXPIRES = "30d";
+const getJwtSecret = () => process.env.JWT_SECRET || "khetisense-secret-change-in-prod-2024";
 
-export function signToken(userId) {
-  return jwt.sign({ id: userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
+function isHttpsRequest(req) {
+  if (process.env.COOKIE_SECURE === "true") return true;
+  if (process.env.COOKIE_SECURE === "false") return false;
+  if (!req) return false;
+  return Boolean(req.secure || req.headers?.["x-forwarded-proto"] === "https");
 }
 
-export function setAuthCookie(res, token) {
+export function signToken(userId) {
+  return jwt.sign({ id: userId }, getJwtSecret(), { expiresIn: JWT_EXPIRES });
+}
+
+export function setAuthCookie(res, token, req = res.req) {
   res.cookie("ks_token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttpsRequest(req),
     sameSite: "lax",
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
   });
 }
 
-export function clearAuthCookie(res) {
-  res.clearCookie("ks_token");
+export function clearAuthCookie(res, req = res.req) {
+  res.clearCookie("ks_token", {
+    httpOnly: true,
+    secure: isHttpsRequest(req),
+    sameSite: "lax",
+  });
 }
 
 export async function authenticate(req, res, next) {
@@ -31,7 +42,7 @@ export async function authenticate(req, res, next) {
     if (!token) {
       return res.status(401).json({ error: "Not authenticated. Please log in." });
     }
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
     const user = await User.findById(decoded.id).select("-password");
     if (!user) return res.status(401).json({ error: "User not found." });
     req.user = user;
@@ -50,7 +61,7 @@ export async function optionalAuth(req, res, next) {
         ? req.headers.authorization.slice(7)
         : null);
     if (token) {
-      const decoded = jwt.verify(token, JWT_SECRET);
+      const decoded = jwt.verify(token, getJwtSecret());
       const user = await User.findById(decoded.id).select("-password");
       if (user) req.user = user;
     }
@@ -75,11 +86,11 @@ export function requirePageAuth(req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
     req.userId = decoded.id;
     next();
   } catch {
-    res.clearCookie("ks_token");
+    clearAuthCookie(res, req);
     const redirectUrl =
       req.originalUrl && req.originalUrl !== "/" && !req.originalUrl.startsWith("/login")
         ? `?redirect=${encodeURIComponent(req.originalUrl)}`
@@ -98,10 +109,10 @@ export function redirectIfLoggedIn(req, res, next) {
 
   if (token) {
     try {
-      jwt.verify(token, JWT_SECRET);
+      jwt.verify(token, getJwtSecret());
       return res.redirect("/");
     } catch {
-      res.clearCookie("ks_token");
+      clearAuthCookie(res, req);
     }
   }
   next();
